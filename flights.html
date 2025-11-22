@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flights | SkyHigh Airlines</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Function to show the booking form
+        function showBookingForm(flight) {
+            const formContainer = document.getElementById('booking-form-container');
+            const flightInput = document.getElementById('flight-name');
+            formContainer.style.display = 'block';
+            flightInput.value = flight; // Set the flight name in the form
+        }
+
+        // Function to handle form submission
+        function submitBookingForm(event) {
+            event.preventDefault(); // Prevent page reload
+            const name = document.getElementById('user-name').value;
+            const email = document.getElementById('user-email').value;
+            const flight = document.getElementById('flight-name').value;
+
+            // Display the submitted data
+            const resultContainer = document.getElementById('result');
+            resultContainer.innerHTML = `
+                <h3>Booking Confirmation</h3>
+                <p><strong>Name:</strong> ${name}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Flight:</strong> ${flight}</p>
+            `;
+
+            // Reset the form
+            document.getElementById('booking-form').reset();
+        }
+    </script>
+    <style>
+        .flights-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Two columns */
+            gap: 20px; /* Space between cards */
+            margin: 20px auto;
+            max-width: 1000px;
+        }
+
+        .flight-card {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .flight-card h3 {
+            margin-bottom: 10px;
+            color: black
+        }
+
+        .flight-card p {
+            margin: 5px 0;
+            color: black;
+        }
+
+        .flight-card .btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .flight-card .btn:hover {
+            background-color: #45a049;
+        }
+
+        #booking-form-container {
+            color: black;
+            display: none;
+            padding: 20px;
+            background: #f1f1f1;
+            border: 1px solid black;
+            max-width: 400px;
+            margin: 20px auto;
+            border-radius: 8px;
+        }
+
+        #result h3, #result p {
+            color: black;
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="home.html" class="logo">SkyHigh Airlines</a>
+            <div class="menu-icon" onclick="toggleMenu()">☰</div>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="flights.html">Flights</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Flights Section -->
+    <section id="flights">
+        <h2 style="text-align: center; margin-bottom: 30px;">Available Flights</h2>
+        <div class="flights-container">
+            <div class="flight-card">
+                <h3>New York ✈️ London</h3>
+                <p>Departure: 10:00 AM | Arrival: 8:00 PM</p>
+                <p>Price: $500</p>
+                <button class="btn" onclick="showBookingForm('New York ✈️ London')">Book Now</button>
+            </div>
+            <div class="flight-card">
+                <h3>Tokyo ✈️ Paris</h3>
+                <p>Departure: 2:00 PM | Arrival: 11:00 PM</p>
+                <p>Price: $700</p>
+                <button class="btn" onclick="showBookingForm('Tokyo ✈️ Paris')">Book Now</button>
+            </div>
+            <div class="flight-card">
+                <h3>Sydney ✈️ Dubai</h3>
+                <p>Departure: 6:00 AM | Arrival: 2:00 PM</p>
+                <p>Price: $600</p>
+                <button class="btn" onclick="showBookingForm('Sydney ✈️ Dubai')">Book Now</button>
+            </div>
+            <div class="flight-card">
+                <h3>Los Angeles ✈️ Tokyo</h3>
+                <p>Departure: 8:00 AM | Arrival: 4:00 PM</p>
+                <p>Price: $800</p>
+                <button class="btn" onclick="showBookingForm('Los Angeles ✈️ Tokyo')">Book Now</button>
+            </div>
+            <div class="flight-card">
+                <h3>Berlin ✈️ Rome</h3>
+                <p>Departure: 9:00 AM | Arrival: 12:00 PM</p>
+                <p>Price: $300</p>
+                <button class="btn" onclick="showBookingForm('Berlin ✈️ Rome')">Book Now</button>
+            </div>
+            <div class="flight-card">
+                <h3>Singapore ✈️ Sydney</h3>
+                <p>Departure: 11:00 PM | Arrival: 7:00 AM</p>
+                <p>Price: $650</p>
+                <button class="btn" onclick="showBookingForm('Singapore ✈️ Sydney')">Book Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <div id="booking-form-container">
+        <h3>Book Your Flight</h3>
+        <form id="booking-form" onsubmit="submitBookingForm(event)">
+            <label for="flight-name">Flight:</label>
+            <input type="text" id="flight-name" readonly>
+
+            <label for="user-name">Name:</label>
+            <input type="text" id="user-name" placeholder="Your Name" required>
+
+            <label for="user-email">Email:</label>
+            <input type="email" id="user-email" placeholder="Your Email" required>
+
+            <button type="submit" class="btn">Confirm Booking</button>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 SkyHigh Airlines. All rights reserved.</p>
+    </footer>
+</body>
+</html>
